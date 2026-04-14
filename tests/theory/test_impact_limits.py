@@ -69,6 +69,10 @@ def test_M2_massive_bird_keeps_velocity():
         R_head=GANNET.R_head,
         A_front=GANNET.A_front,
         Cd_aerial=GANNET.Cd_aerial,
+        rho_body=GANNET.rho_body,
+        A_under=GANNET.A_under,
+        Cd_under=GANNET.Cd_under,
+        Cm_under=GANNET.Cm_under,
     )
     s = np.linspace(0.0, massive.R_head, 20)
     V = velocity_of_penetration(s, V_imp=17.0, bird=massive, model="wagner")
@@ -89,6 +93,10 @@ def test_M3_massless_bird_stops_immediately():
         R_head=GANNET.R_head,
         A_front=GANNET.A_front,
         Cd_aerial=GANNET.Cd_aerial,
+        rho_body=GANNET.rho_body,
+        A_under=GANNET.A_under,
+        Cd_under=GANNET.Cd_under,
+        Cm_under=GANNET.Cm_under,
     )
     V = velocity_of_penetration(0.5 * light.R_head, V_imp=17.0, bird=light)
     assert V < 1e-6

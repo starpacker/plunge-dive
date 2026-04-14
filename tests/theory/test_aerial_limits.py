@@ -37,7 +37,7 @@ def scales_gannet():
 
 def test_L1_freefall_limit_in_time():
     """aerial.md §5 L1：ρ_a → 0 时 V(t) → g t。"""
-    thin_air = FluidProperties(rho=1e-8, mu=AIR.mu)
+    thin_air = FluidProperties(rho=1e-8, mu=AIR.mu, c_sound=AIR.c_sound)
     sc = aerial_scales(GANNET, thin_air, g=G)
     t = np.linspace(0.0, 2.0, 11)
     V = velocity_of_time(t, V_t=sc.V_t, tau=sc.tau, V_0=0.0)
