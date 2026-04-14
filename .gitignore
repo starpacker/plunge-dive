@@ -28,3 +28,10 @@ dist/
 
 # Notebook outputs we don't want tracked
 # (keep the .ipynb itself, just not checkpoints)
+
+# Generated figures (reproducible from scripts/)
+results/figures/*.pdf
+results/figures/*.png
+
+# Backup files (safe-overwrite timestamps)
+*.bak_*
