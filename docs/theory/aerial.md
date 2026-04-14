@@ -165,7 +165,48 @@ V_\text{imp} = V_t\sqrt{1 - e^{-H/\ell}}.
 \;} \tag{4.4}
 $$
 
-### 4.4 一般初速度的时间解
+### 4.4 观测尺度上的等效加速度（drag-fit Taylor 展开）
+
+实测轨迹的下落跨度 `Δz ~ 10 m`，远小于弹道特征长度 `ℓ ≈ 680 m`。
+对 (4.3) 在观测区间的顶端 `z_top` 处做 Taylor 展开（取 `V₀ = 0` 简化）：
+
+$$
+V^2(z) = V_t^2(1 - e^{-z/\ell})
+\;\approx\; V_t^2\!\left(\frac{z}{\ell}\right)
+         - V_t^2\!\left(\frac{z^2}{2\ell^2}\right) + O\!\left(\frac{z^3}{\ell^3}\right).
+$$
+
+取增量 `Δz = z − z_top` 并保留一阶：
+
+$$
+V^2(z) \;\approx\; V^2(z_\text{top}) \;+\; 2\,g_\text{eff}\,\Delta z,
+\qquad
+g_\text{eff} \;\equiv\; g\!\left(1 - \frac{V_\text{mid}^2}{V_t^2}\right),
+\tag{4.5}
+$$
+
+其中 `V_mid` 是观测区间中部的代表速度。**余项**为
+$O\!\bigl(g\,(V_\text{mid}/V_t)^4\bigr)$，对塘鹅
+$(V/V_t)^2 \lesssim 2\%$，故余项 $< 4 \times 10^{-4}\,g$，完全可忽略。
+
+等价地在时间空间里写作
+
+$$
+z(t) \;\approx\; z_0 + v_0\,t + \tfrac{1}{2}\,g_\text{eff}\,t^2, \tag{4.6}
+$$
+
+这就是 `analysis/drag_fit.py` 里对 `(time_to_impact, z_above_water)` 做二次
+OLS 回归的理论依据：拟合系数 `c₂ = −g_eff`（`z` 向上为正时取负号）。
+
+**物理判据**：
+
+- `g_eff ≈ g` → 准自由落体，空气阻力在观测尺度上不可分辨
+- `g_eff < g − O(0.3 m s⁻²)` → 阻力系数显著高于默认 `C_d = 0.30`
+- `g_eff > g` → 鸟在主动扑翼/俯冲加速，有非重力能量注入
+
+**量纲检查**：`g_eff` 的量纲为 `[g] = m s⁻²`；`V²/V_t²` 无量纲。✓
+
+### 4.5 一般初速度的时间解
 
 用 `u ≡ V²` 代入 (3.1) 并积分即得 (4.1) 的等价形式；鉴于实际工程中
 `V(z)` 用得更多（实测里高度 `H` 比时间 `t` 更容易准确），我们把 `V(t)`

@@ -1,0 +1,35 @@
+# 图 3：端到端理论链预测 V(z)
+# 可复现配置 — CLAUDE.md §3.1
+
+figure:
+  size: double
+  dpi_png: 300
+
+physics:
+  release_height: 15.0    # H (m)
+  impact_model: wagner     # wagner | von_karman
+
+axes:
+  xlim_pad: 2.0            # max(V_ff, V_air_max) + pad
+  xlabel: "Speed $V$ (m s$^{-1}$)"
+  ylabel: "Depth $z$ (m, downward positive)"
+
+segments:
+  aerial:
+    n_points: 400
+    color: aerial
+    linewidth: 1.6
+  impact:
+    n_points: 200
+    color: impact
+    linewidth: 1.8
+  underwater:
+    n_points: 400
+    color: underwater
+    linewidth: 1.6
+
+reference:
+  freefall:
+    color: freefall_ref
+    linewidth: 0.8
+    linestyle: "--"

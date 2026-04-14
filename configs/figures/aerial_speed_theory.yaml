@@ -1,0 +1,34 @@
+# 图 2：观测速度 vs 理论 V(t) 曲线族
+# 可复现配置 — CLAUDE.md §3.1
+
+figure:
+  size: double
+  dpi_png: 300
+
+axes:
+  xlim: [-2.5, 0.25]
+  ylim: [0.0, 30.0]
+  xlabel: "Time to impact $t - t_{\\mathrm{imp}}$ (s)"
+  ylabel: "Speed $V$ (m s$^{-1}$)"
+  title: "Observed descent speed vs quadratic-drag theory"
+
+theory_curves:
+  heights: [5.0, 10.0, 15.0, 20.0, 25.0]
+  t_grid_start: -2.5
+  t_grid_end: 0.0
+  t_grid_points: 400
+  color: theory
+  linewidth: 0.9
+  alpha: 0.55
+  annotation_fontsize: 7
+
+observed:
+  min_frames: 6           # 短于此的用散点而非 SG 平滑线
+  sg_window: 9
+  sg_polyorder: 3
+  color: trajectory
+  alpha: 0.80
+  linewidth: 1.2
+  short_marker: "^"
+  short_marker_size: 14
+  short_alpha: 0.6

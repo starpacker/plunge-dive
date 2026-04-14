@@ -1,0 +1,27 @@
+# 图 1：观测空中轨迹 (x-z 平面叠加)
+# 可复现配置 — CLAUDE.md §3.1
+# 用法：python scripts/plot_observed_vs_theory.py --config configs/figures/aerial_trajectories.yaml
+
+figure:
+  size: square            # single | double | square
+  dpi_png: 300
+
+axes:
+  xlim: auto              # auto 由数据决定，或 [xmin, xmax]
+  ylim: [-2.0, 16.0]
+  xlabel: "Horizontal offset $x$ (m)"
+  ylabel: "Height above water $z$ (m)"
+  title: "Observed aerial trajectories"
+
+tracks:
+  color: trajectory       # 引用 viz/style.py::COLORS 的属性名
+  alpha: 0.55
+  linewidth: 1.1
+
+water_surface:
+  fill_ymin: -100.0
+  fill_ymax: 0.0
+
+impact_marker:
+  size: 45
+  linewidths: 1.4
